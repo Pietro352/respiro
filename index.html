@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>respiro · solydesk</title>
+<meta name="description" content="Esercizi di respirazione guidata, semplici e senza distrazioni.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23e9b35f'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111214;--surface:#17181b;--line:#26282c;--ink:#ececea;--soft:#8d9097;--amber:#e9b35f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 clamp(20px,5vw,48px);gap:24px}
+header,main,footer{width:100%;max-width:640px}
+header{padding-top:clamp(48px,9vw,96px)}
+h1{font-size:clamp(3.4rem,12vw,6rem);font-weight:600;letter-spacing:-.045em;line-height:.95;margin-bottom:18px}
+header p,footer{color:var(--soft)}
+header a,footer a{color:var(--ink);text-decoration:none}
+main{display:flex;flex-direction:column;align-items:center;gap:24px}
+.stage{width:min(78vw,300px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative;margin:12px 0}
+#ball{position:absolute;inset:0;border-radius:50%;background:var(--surface);border:2px solid var(--amber);transform:scale(.62);transition:transform 1s ease-in-out}
+.txt{position:relative;text-align:center}
+#fase{font-size:1.5rem;font-weight:600;letter-spacing:-.015em}
+#conta{color:var(--soft);font-variant-numeric:tabular-nums;min-height:24px}
+.scelte{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+button{font:inherit;color:var(--soft);background:var(--bg);border:0;padding:14px 8px;cursor:pointer}
+button:hover{background:var(--surface)}
+button[aria-pressed=true]{background:var(--surface);color:var(--amber);font-weight:600}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+#via{background:var(--amber);color:#16130c;font-weight:600;border-radius:10px;padding:13px 44px}
+footer{margin-top:auto;padding:24px 0 40px;font-size:.9rem}
+body{background:radial-gradient(70% 45% at 50% 38%,#e9b35f12,transparent),var(--bg)}
+header,footer{text-align:center}
+.stage{width:min(82vw,340px);border:0;margin:8px 0}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none}
+#arco{stroke:var(--amber);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+#ball{inset:8%;border:1px solid var(--amber);background:radial-gradient(circle,#17181b 35%,#e9b35f38);box-shadow:0 0 70px #e9b35f30}
+#ball::before,#ball::after{content:'';position:absolute;border-radius:50%;border:1px solid #e9b35f40;inset:-7%}
+#ball::after{inset:-15%;border-color:#e9b35f1c}
+#fase{font-size:1.7rem}
+#conta{font-size:2.6rem;font-weight:400;color:var(--ink);line-height:1.2;min-height:50px}
+#ritmo{width:100%;display:flex;gap:4px}
+#ritmo i{height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+#ritmo i.on{background:var(--amber)}
+.scelte button{transition:color .2s,background .2s}
+#via{min-width:220px;border-radius:99px;transition:transform .2s,filter .2s}
+#via:hover{background:var(--amber);filter:brightness(1.08);transform:translateY(-1px)}
+#via:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#ball{transform:scale(.8)!important}}
+#conta:empty{display:none}
+#fase{font-size:1.5rem;line-height:1.2}
+</style>
+</head>
+<body>
+<header><h1>respiro</h1><p>Fermati un attimo. Un servizio di <a href="https://pietro352.github.io/solydesk/">solydesk</a>.</p></header>
+<main>
+<div class="stage">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" stroke="#26282c" stroke-width=".5"/><circle id="arco" cx="50" cy="50" r="49" pathLength="100"/></svg>
+  <div id="ball"></div>
+  <div class="txt" aria-live="polite"><div id="fase">Pronto?</div><div id="conta"></div></div>
+</div>
+<div id="ritmo" aria-hidden="true"></div>
+<div class="scelte" id="tec" aria-label="Tecnica">
+  <button aria-pressed="true" data-t="4,2,6,0">Calma 4-2-6</button>
+  <button aria-pressed="false" data-t="4,4,4,4">Quadrata 4-4-4-4</button>
+  <button aria-pressed="false" data-t="4,7,8,0">Sonno 4-7-8</button>
+</div>
+<div class="scelte" id="dur" aria-label="Durata">
+  <button aria-pressed="true" data-m="1">1 min</button>
+  <button aria-pressed="false" data-m="3">3 min</button>
+  <button aria-pressed="false" data-m="5">5 min</button>
+</div>
+<button id="via">Inizia</button>
+</main>
+<footer>Fallo da seduto o sdraiato, mai mentre guidi o sei in acqua. Se ti gira la testa, fermati e respira normale.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const nomi=['Inspira','Trattieni','Espira','Trattieni'];
+let tempi=[4,2,6,0], minuti=1, timer=null;
+
+function ritmo(attiva=-1){
+  $('ritmo').innerHTML=tempi.map((t,i)=>t?`<i style="flex:${t}" class="${i===attiva?'on':''}"></i>`:'').join('');
+}
+function arco(sec){
+  const a=$('arco'); a.style.transition='none'; a.style.strokeDashoffset=100;
+  a.style.opacity=sec?1:0;
+  if(sec){a.getBoundingClientRect(); a.style.transition=`stroke-dashoffset ${sec}s linear`; a.style.strokeDashoffset=0;}
+}
+ritmo(); arco(0);
+function fine(msg){
+  arco(0); ritmo();
+  clearInterval(timer); timer=null;
+  $('via').textContent='Inizia';
+  $('fase').textContent=msg; $('conta').textContent='';
+  $('ball').style.transition='transform 1s';
+  $('ball').style.transform='scale(.62)';
+}
+function parti(){
+  let i=-1, resta=0, passati=0;
+  const tick=()=>{
+    if(resta===0){
+      // si chiude sempre alla fine di un ciclo completo
+      const nuovoCiclo=i<0||!tempi.slice(i+1).some(Boolean);
+      if(nuovoCiclo&&passati>=minuti*60) return fine('Fatto, bravo');
+      do{i=(i+1)%4}while(!tempi[i]);
+      resta=tempi[i];
+      $('fase').textContent=nomi[i];
+      ritmo(i); arco(tempi[i]);
+      if(i===0||i===2){
+        $('ball').style.transition=`transform ${tempi[i]}s ease-in-out`;
+        $('ball').style.transform=i===0?'scale(1)':'scale(.62)';
+      }
+    }
+    $('conta').textContent=resta;
+    resta--; passati++;
+  };
+  $('via').textContent='Ferma';
+  tick(); timer=setInterval(tick,1000);
+}
+$('via').onclick=()=>timer?fine('Pronto?'):parti();
+for(const gruppo of ['tec','dur']){
+  $(gruppo).onclick=e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    for(const x of $(gruppo).children) x.setAttribute('aria-pressed',x===b);
+    if(b.dataset.t) tempi=b.dataset.t.split(',').map(Number);
+    else minuti=+b.dataset.m;
+    if(timer) fine('Pronto?'); else ritmo();
+  };
+}
+</script>
+</body>
+</html>
